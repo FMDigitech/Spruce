@@ -16,5 +16,14 @@
 		<link>https://raw.githubusercontent.com/fmdigitech/Spruce/main/appcast.xml</link>
 		<description>Update feed for Spruce.</description>
 		<language>en</language>
+		<item>
+			<title>Spruce 0.1</title>
+			<pubDate>Sun, 13 Dec 2026 23:03:30 GMT</pubDate>
+			<sparkle:version>1</sparkle:version>
+			<sparkle:shortVersionString>0.1</sparkle:shortVersionString>
+			<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+			<description><![CDATA[<p>First public release of Spruce, a free and open-source care toolkit for macOS 14 and later.</p><p><strong>What's included</strong></p><ul><li><strong>Smart Care</strong> — one scan for junk, duplicates, storage, app updates and startup apps.</li><li><strong>System Junk</strong> — caches, logs, old installers, developer build folders, Mail downloads and leftovers from apps you already deleted. Review everything before it moves to the Trash.</li><li><strong>Duplicates</strong> and <strong>Space Lens</strong> — find copies and see where your storage goes.</li><li><strong>Uninstaller</strong> — remove an app with its support files, preferences and caches, also from Finder.</li><li><strong>App Slimming</strong> — drop unused languages and code for processors your Mac does not have.</li><li><strong>Activity, Startup Apps and Maintenance</strong> — see the heaviest processes, review login items, free RAM and run system tasks such as rebuilding Spotlight or flushing DNS.</li><li><strong>Homebrew and App Updates</strong> — see installed packages and upgrade casks when you decide.</li><li><strong>Privacy and Shredder</strong> — clear browser caches without touching history or passwords, and securely shred files.</li><li><strong>Menu bar</strong> — system health, top processes, Quick Scan and Free Up RAM, with optional launch at login.</li></ul><p><strong>Safe by design</strong></p><p>Nothing is removed without your review, recoverable items go to the Trash, and nothing leaves your Mac: no account, no telemetry.</p>]]></description>
+			<enclosure url="https://github.com/FMDigitech/Spruce/releases/download/v0.1/Spruce-0.1.dmg" sparkle:edSignature="2MyRrrpp6TEg9LhSJ6kQ4yK7HjuWuUKNivQcdCnYSjlPIIuR35zNKj8z7gJn7Es4NmCo11YNM3/rEvdPnyyNCQ==" length="14261766" type="application/octet-stream"/>
+		</item>
 	</channel>
 </rss>
