@@ -15,7 +15,10 @@ final class UpdaterManager: NSObject {
     private var observation: NSKeyValueObservation?
 
     override init() {
-        controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+        // The test host must not start Sparkle: on a CI runner its startup probe blocks the main
+        // thread for over a minute and makes timing-based tests fail.
+        let underTest = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+        controller = SPUStandardUpdaterController(startingUpdater: !underTest, updaterDelegate: nil, userDriverDelegate: nil)
         super.init()
         observation = controller.updater.observe(\.canCheckForUpdates, options: [.initial, .new]) { [weak self] updater, change in
             let newValue = change.newValue ?? updater.canCheckForUpdates
