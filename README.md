@@ -262,6 +262,8 @@ The installed app shows its version and both links under **Settings → About & 
 
 ## License
 
+Copyright © 2026 Francesco Tontaro.
+
 Spruce is free software licensed under the
 [GNU Affero General Public License v3.0](LICENSE).
 
