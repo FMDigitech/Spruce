@@ -76,11 +76,14 @@ jobs:
       VERSION: ${{ needs.check.outputs.version }}
       BUILD: ${{ needs.check.outputs.build }}
       TEAM: ${{ secrets.DEVELOPMENT_TEAM }}
-      KEYCHAIN: ${{ runner.temp }}/release.keychain-db
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # The runner context is not available in job-level env, so the path is set here.
+      - name: Signing keychain path
+        run: echo "KEYCHAIN=$RUNNER_TEMP/release.keychain-db" >> "$GITHUB_ENV"
 
       - name: Rust targets for the universal engine
         run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
