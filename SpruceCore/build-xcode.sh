@@ -18,7 +18,12 @@ fi
 
 export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-14.0}"
 # Xcode exports variables that confuse cargo's C toolchain discovery for build scripts.
-unset CC CXX LD SDKROOT CPATH LIBRARY_PATH 2>/dev/null || true
+unset CC CXX LD CPATH LIBRARY_PATH 2>/dev/null || true
+# Point the C compiler (used by crates such as blake3) at the macOS SDK explicitly. Leaving
+# SDKROOT unset worked on a Mac with the Command Line Tools but not on a clean runner, where
+# clang then found no system headers ("'assert.h' file not found").
+SDKROOT="$(/usr/bin/xcrun --sdk macosx --show-sdk-path)"
+export SDKROOT
 
 archs="${ARCHS:-$(uname -m)}"
 libs=()
