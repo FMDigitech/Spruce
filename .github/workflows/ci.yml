@@ -35,6 +35,11 @@ jobs:
       - name: Rust targets for the universal engine
         run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - name: Build and test (unsigned)
+        # The engine tests run the real `brew`; on a runner its auto-update takes about a minute
+        # and stalls the whole suite. Tests must not depend on Homebrew's network.
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_ANALYTICS: "1"
         run: |
           xcodebuild test \
             -project Spruce.xcodeproj \
