@@ -45,4 +45,12 @@ jobs:
             -project Spruce.xcodeproj \
             -scheme Spruce \
             -destination "platform=macOS" \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/test.log" 2>&1 &
+          XPID=$!
+          sleep 50
+          pid=$(pgrep -x Spruce | head -1)
+          echo "DIAG Spruce pid: $pid"
+          if [ -n "$pid" ]; then sample "$pid" 5 -mayDie 2>&1 | head -120; fi
+          status=0; wait $XPID || status=$?
+          grep -E "Test run with|✘" "$RUNNER_TEMP/test.log" | cut -c1-200
+          exit $status
