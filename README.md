@@ -45,9 +45,8 @@ rest of the toolkit.
 </p>
 
 1. Download the latest signed build from [GitHub Releases](https://github.com/FMDigitech/Spruce/releases/latest).
-2. Extract `Spruce-<version>.zip`.
-3. Move `Spruce.app` to `/Applications`.
-4. Open Spruce and approve only the permissions required by the tools you choose to use.
+2. Open `Spruce-<version>.dmg` and drag `Spruce.app` to the Applications folder.
+3. Open Spruce and approve only the permissions required by the tools you choose to use.
 
 Spruce requires **macOS 14 Sonoma or later**. Some cleanup and maintenance operations use
 a narrowly scoped privileged helper and therefore ask for administrator approval.
@@ -72,6 +71,29 @@ a narrowly scoped privileged helper and therefore ask for administrator approval
   away, with optional launch at login.
 - **Stay in control** — nothing is removed without your review, everything recoverable goes to
   the Trash, and nothing leaves your Mac.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/smart-care.png" alt="Smart Care summary after a scan"><br><sub><b>Smart Care</b> — one scan, one clear summary.</sub></td>
+    <td width="50%"><img src="assets/screenshots/system-junk.png" alt="System Junk review list"><br><sub><b>System Junk</b> — review every item before it moves to the Trash.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/uninstaller.png" alt="Uninstaller showing an app and its related files"><br><sub><b>Uninstaller</b> — an app and all its leftovers, with a reason for each match.</sub></td>
+    <td width="50%"><img src="assets/screenshots/space-lens.png" alt="Space Lens storage overview"><br><sub><b>Space Lens</b> — see where your storage goes.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/activity.png" alt="Activity monitor with top processes"><br><sub><b>Activity</b> — CPU, memory, disk and the heaviest processes.</sub></td>
+    <td width="50%"><img src="assets/screenshots/app-slimming.png" alt="App Slimming with unused languages and architectures"><br><sub><b>App Slimming</b> — drop unused languages and unneeded code.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/settings.png" alt="Settings with launch at login, permissions and updates"><br><sub><b>Settings</b> — launch at login, permissions, signed updates.</sub></td>
+    <td width="50%" align="center"><img src="assets/screenshots/menu-bar.png" alt="Menu bar popover" width="320"><br><sub><b>Menu bar</b> — health, top processes, Quick Scan and Free Up RAM.</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots use invented demo data, not a real Mac.</sub>
 
 ## Features
 
@@ -211,9 +233,10 @@ application embeds:
 
 Releases are automatic. Raise `MARKETING_VERSION` in Xcode, push to `main`, and the
 **Release** workflow does the rest when that version has no tag yet: it archives the app, signs
-it with Developer ID, submits it to Apple for notarization, staples the ticket, creates a ZIP,
-signs it with Sparkle EdDSA, adds it to `appcast.xml`, and publishes a GitHub Release tagged
-`v<version>`. Pushing without changing the version only runs CI.
+it with Developer ID, submits it to Apple for notarization, staples the ticket, builds a signed and notarized DMG, signs it
+with Sparkle EdDSA, publishes a GitHub Release tagged `v<version>` with your release notes, and
+adds the update (with the same notes) to `appcast.xml`. The DMG is the only download: people
+install from it and Sparkle updates from it. Pushing without changing the version only runs CI.
 
 The workflow expects these encrypted GitHub repository secrets:
 
@@ -231,10 +254,13 @@ Release checklist:
 
 1. Set `MARKETING_VERSION` and raise `CURRENT_PROJECT_VERSION` in Xcode. Every target must carry
    the same values, or the workflow stops at its first job.
-2. Push to `main` and watch the **Release** workflow. Do not create the GitHub Release by hand.
-3. Check that the ZIP is attached to the release and that `appcast.xml` on `main` has the new item.
-4. A manual run from the Actions tab with **dry run** on builds, signs and notarizes without
-   publishing anything and attaches the ZIP as an artifact.
+2. Write `release-notes/<version>.md` in plain words: what is new or fixed. It becomes the GitHub
+   Release text, and the workflow refuses to release without it.
+3. Push to `main` and watch the **Release** workflow. Do not create the GitHub Release by hand.
+4. Check that the DMG is attached to the release and that `appcast.xml` on `main` has the
+   new item.
+5. A manual run from the Actions tab with **dry run** on builds, signs and notarizes without
+   publishing anything and attaches the DMG as an artifact.
 
 The Sparkle private key matches the `SUPublicEDKey` embedded in the app. Keep a backup: if it is
 lost, installed copies can never accept another update.

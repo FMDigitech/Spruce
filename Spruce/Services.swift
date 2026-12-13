@@ -330,6 +330,9 @@ enum HistoryPersistence {
     }
 
     static func load(from url: URL? = nil) -> [UninstallRecord] {
+        #if DEBUG
+        if url == nil, DemoData.isEnabled { return DemoHistory.records }
+        #endif
         let url = url ?? defaultHistoryURL
         guard let data = try? Data(contentsOf: url),
               let records = try? JSONDecoder().decode([UninstallRecord].self, from: data) else { return [] }
@@ -337,6 +340,9 @@ enum HistoryPersistence {
     }
 
     static func save(_ records: [UninstallRecord], to url: URL? = nil) {
+        #if DEBUG
+        if url == nil, DemoData.isEnabled { return }
+        #endif
         let url = url ?? defaultHistoryURL
         do {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)

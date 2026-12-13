@@ -270,7 +270,7 @@ private struct SlimmingRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: app.path))
+            Image(nsImage: appIconImage(forFile: app.path))
                 .resizable()
                 .frame(width: 36, height: 36)
                 .accessibilityHidden(true)

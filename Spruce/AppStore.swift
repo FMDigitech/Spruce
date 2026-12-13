@@ -135,7 +135,12 @@ final class AppStore {
     }
 
     func inspect(_ application: ApplicationItem, applicationAlreadyTrashed: Bool = false) {
-        guard FileManager.default.fileExists(atPath: application.url.path) else {
+        #if DEBUG
+        let isDemoApp = DemoData.isEnabled // invented apps have no bundle on disk
+        #else
+        let isDemoApp = false
+        #endif
+        guard isDemoApp || FileManager.default.fileExists(atPath: application.url.path) else {
             errorMessage = CatalogError.unavailableApplication.localizedDescription
             return
         }

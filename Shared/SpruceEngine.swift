@@ -44,6 +44,14 @@ nonisolated enum SpruceEngine {
         encoder.keyEncodingStrategy = .convertToSnakeCase
         let json = String(decoding: try encoder.encode(args), as: UTF8.self)
 
+        #if DEBUG
+        if DemoData.isEnabled, let demo = DemoData.reply(to: method, argsJSON: json) {
+            let demoDecoder = JSONDecoder()
+            demoDecoder.keyDecodingStrategy = .convertFromSnakeCase
+            return try demoDecoder.decode(Envelope<T>.self, from: demo).result.get()
+        }
+        #endif
+
         guard let raw = spruce_call(method, json, cancel?.raw) else {
             throw Failure(message: "The engine returned no result for \(method).")
         }

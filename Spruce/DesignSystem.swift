@@ -130,10 +130,19 @@ private actor AppIconCache {
     func icon(for url: URL) -> NSImage? {
         guard !Task.isCancelled else { return nil }
         if let cached = cache.object(forKey: url as NSURL) { return cached }
-        let icon = NSWorkspace.shared.icon(forFile: url.path)
+        let icon = appIconImage(forFile: url.path)
         cache.setObject(icon, forKey: url as NSURL)
         return icon
     }
+}
+
+/// The Finder icon of the file at `path`. Demo screenshots (Debug builds only) draw a coloured
+/// stand-in for the invented apps instead.
+nonisolated func appIconImage(forFile path: String) -> NSImage {
+    #if DEBUG
+    if DemoData.isEnabled, let demo = DemoData.icon(forFile: path) { return demo }
+    #endif
+    return NSWorkspace.shared.icon(forFile: path)
 }
 
 struct PageHeader<Action: View>: View {

@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Build, sign and notarize, but publish nothing (the ZIP is attached to the run)"
+        description: "Build, sign and notarize, but publish nothing (the DMG is attached to the run)"
         type: boolean
         default: true
 
@@ -46,6 +46,12 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "build=$build" >> "$GITHUB_OUTPUT"
+          if ! git rev-parse -q --verify "refs/tags/v$version" >/dev/null || [ "$DRY_RUN" = "true" ]; then
+            [ -s "release-notes/$version.md" ] || {
+              echo "::error::Write release-notes/$version.md before releasing $version (what changed, in plain words)."
+              exit 1
+            }
+          fi
           if [ "$DRY_RUN" = "true" ]; then
             echo "release=true" >> "$GITHUB_OUTPUT"
             echo "Dry run of v$version (build $build): nothing will be published."
@@ -136,8 +142,23 @@ jobs:
           xcrun stapler validate build/export/Spruce.app
           spctl --assess --type execute --verbose=2 build/export/Spruce.app
 
-      - name: Package
-        run: ditto -c -k --keepParent build/export/Spruce.app "Spruce-$VERSION.zip"
+      # One file for everything: people download the DMG and Sparkle updates from the same DMG.
+      - name: Build, sign and notarize the DMG
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_ID_PASSWORD: ${{ secrets.APPLE_ID_PASSWORD }}
+        run: |
+          dmg="Spruce-$VERSION.dmg"
+          mkdir -p build/dmg
+          ditto build/export/Spruce.app build/dmg/Spruce.app
+          ln -s /Applications build/dmg/Applications
+          hdiutil create -volname "Spruce $VERSION" -srcfolder build/dmg -fs HFS+ -format UDZO -ov "$dmg"
+          codesign --force --timestamp --sign "Developer ID Application" --keychain "$KEYCHAIN" "$dmg"
+          xcrun notarytool submit "$dmg" \
+            --apple-id "$APPLE_ID" --password "$APPLE_ID_PASSWORD" --team-id "$TEAM" --wait
+          xcrun stapler staple "$dmg"
+          xcrun stapler validate "$dmg"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg"
 
       - name: Sign the update with Sparkle
         id: sparkle
@@ -148,7 +169,7 @@ jobs:
           [ -x "$sign" ] || { echo "::error::Sparkle sign_update not found"; exit 1; }
           umask 077
           printf '%s' "$SPARKLE_PRIVATE_KEY" > "$RUNNER_TEMP/sparkle.key"
-          out=$("$sign" --ed-key-file "$RUNNER_TEMP/sparkle.key" "Spruce-$VERSION.zip")
+          out=$("$sign" --ed-key-file "$RUNNER_TEMP/sparkle.key" "Spruce-$VERSION.dmg")
           rm -f "$RUNNER_TEMP/sparkle.key"
           sig=$(echo "$out" | sed -n 's/.*sparkle:edSignature="\([^"]*\)".*/\1/p')
           len=$(echo "$out" | sed -n 's/.*length="\([^"]*\)".*/\1/p')
@@ -156,12 +177,12 @@ jobs:
           echo "signature=$sig" >> "$GITHUB_OUTPUT"
           echo "length=$len" >> "$GITHUB_OUTPUT"
 
-      - name: Keep the ZIP (dry run only)
+      - name: Keep the DMG (dry run only)
         if: ${{ inputs.dry_run == true }}
         uses: actions/upload-artifact@v4
         with:
           name: Spruce-${{ needs.check.outputs.version }}-dry-run
-          path: Spruce-*.zip
+          path: Spruce-*.dmg
           retention-days: 3
 
       - name: Publish the GitHub Release
@@ -169,8 +190,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" "Spruce-$VERSION.zip" \
-            --target "$GITHUB_SHA" --title "Spruce $VERSION" --generate-notes
+          gh release create "v$VERSION" "Spruce-$VERSION.dmg" \
+            --target "$GITHUB_SHA" --title "Spruce $VERSION" --notes-file "release-notes/$VERSION.md"
 
       - name: Announce it in appcast.xml
         if: ${{ inputs.dry_run != true }}
@@ -180,10 +201,39 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
-          import email.utils, os
+          import email.utils, html, os, re
           v, b, repo = os.environ["VERSION"], os.environ["BUILD"], os.environ["REPO"]
           sig, length = os.environ["SIGNATURE"], os.environ["LENGTH"]
           base = f"https://github.com/{repo}/releases"
+
+          def inline(t):
+              t = html.escape(t, quote=False)
+              t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+              return re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+
+          # release-notes/<version>.md -> the small HTML Sparkle shows in the update window
+          out, para, items = [], [], []
+          def flush():
+              global para, items
+              if para: out.append("<p>" + inline(" ".join(para)) + "</p>")
+              if items: out.append("<ul>" + "".join("<li>" + inline(i) + "</li>" for i in items) + "</ul>")
+              para, items = [], []
+          for line in open(f"release-notes/{v}.md").read().splitlines():
+              line = line.rstrip()
+              if line.startswith("## "):
+                  flush(); out.append("<p><strong>" + inline(line[3:]) + "</strong></p>")
+              elif line.startswith("- "):
+                  if para: flush()
+                  items.append(line[2:].strip())
+              elif not line:
+                  flush()
+              elif items:
+                  items[-1] += " " + line.strip()
+              else:
+                  para.append(line.strip())
+          flush()
+          notes = "".join(out)
+
           item = "\n".join([
               "\t\t<item>",
               f"\t\t\t<title>Spruce {v}</title>",
@@ -191,8 +241,8 @@ jobs:
               f"\t\t\t<sparkle:version>{b}</sparkle:version>",
               f"\t\t\t<sparkle:shortVersionString>{v}</sparkle:shortVersionString>",
               "\t\t\t<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>",
-              f"\t\t\t<sparkle:releaseNotesLink>{base}/tag/v{v}</sparkle:releaseNotesLink>",
-              f'\t\t\t<enclosure url="{base}/download/v{v}/Spruce-{v}.zip" sparkle:edSignature="{sig}" length="{length}" type="application/octet-stream"/>',
+              f"\t\t\t<description><![CDATA[{notes}]]></description>",
+              f'\t\t\t<enclosure url="{base}/download/v{v}/Spruce-{v}.dmg" sparkle:edSignature="{sig}" length="{length}" type="application/octet-stream"/>',
               "\t\t</item>",
           ])
           text = open("appcast.xml").read()

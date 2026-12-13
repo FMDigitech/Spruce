@@ -8,7 +8,7 @@
   This file must live at exactly this URL for the app's embedded SUFeedURL to find it:
     https://raw.githubusercontent.com/fmdigitech/Spruce/main/appcast.xml
 
-  See docs/releasing.md for the release process.
+  The release process is described in the README.
 -->
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 	<channel>

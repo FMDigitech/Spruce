@@ -346,7 +346,7 @@ private struct UpdateRow: View {
 
     @ViewBuilder private var icon: some View {
         if let path = app.appPath {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: path))
+            Image(nsImage: appIconImage(forFile: path))
                 .resizable()
                 .frame(width: 36, height: 36)
                 .accessibilityHidden(true)
