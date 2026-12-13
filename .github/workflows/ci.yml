@@ -47,8 +47,9 @@ jobs:
             -destination "platform=macOS" \
             CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/test.log" 2>&1 &
           XPID=$!
-          sleep 50
-          pid=$(pgrep -x Spruce | head -1)
+          pid=""
+          for _ in $(seq 1 240); do pid=$(pgrep -x Spruce | head -1); [ -n "$pid" ] && break; sleep 2; done
+          sleep 25
           echo "DIAG Spruce pid: $pid"
           if [ -n "$pid" ]; then sample "$pid" 5 -mayDie 2>&1 | head -120; fi
           status=0; wait $XPID || status=$?
