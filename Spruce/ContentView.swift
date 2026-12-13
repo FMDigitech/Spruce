@@ -72,6 +72,13 @@ struct ContentView: View {
         }
     }
 
+    private var showsSetupBanner: Bool {
+        switch store.route {
+        case .dashboard, .home: true
+        default: false
+        }
+    }
+
     private var isAnalyzing: Bool {
         switch store.route {
         case .readingApplication, .analyzing, .analyzingMultiple: true
@@ -115,6 +122,9 @@ struct ContentView: View {
             // During minimum-size negotiation macOS can propose zero width.
             // Wrapped detail text must not inflate the entire split view's height.
             detail
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    if showsSetupBanner { StartupSetupBanner() }
+                }
                 .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                 .background(Palette.canvas)
                 .navigationTitle(title)
@@ -350,7 +360,7 @@ struct StartupSetupBanner: View {
     }
 
     var body: some View {
-        if !store.isSetupBannerDismissed, needsHelperAction {
+        if !store.isSetupBannerDismissed, needsHelperAction || !store.hasFullDiskAccess {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Label("Finish setup for full access", systemImage: "checklist")
@@ -369,6 +379,14 @@ struct StartupSetupBanner: View {
 
                 if needsHelperAction {
                     setupRow(icon: "lock.shield", text: helperStatusText, actionTitle: helperActionTitle, action: performHelperAction)
+                }
+                if !store.hasFullDiskAccess {
+                    setupRow(
+                        icon: "externaldrive.badge.checkmark",
+                        text: "Full Disk Access is off. Without it Spruce cannot check protected Library folders. Turn it on, then reopen Spruce.",
+                        actionTitle: "Open Settings",
+                        action: store.openFullDiskAccessSettings
+                    )
                 }
             }
             .padding(16)
@@ -1298,14 +1316,7 @@ private struct SettingsView: View {
 
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginItemMessage: String?
-    @State private var hasFullDiskAccess = SettingsView.probeFullDiskAccess()
-
-    /// macOS keeps the grant per signed app; opening the TCC database is refused without it and,
-    /// unlike touching another app's container, never raises a prompt.
-    private static func probeFullDiskAccess() -> Bool {
-        let tcc = URL(filePath: NSHomeDirectory()).appending(path: "Library/Application Support/com.apple.TCC/TCC.db")
-        return (try? FileHandle(forReadingFrom: tcc)) != nil
-    }
+    private var hasFullDiskAccess: Bool { store.hasFullDiskAccess }
 
     private func setLaunchAtLogin(_ enabled: Bool) {
         do {
@@ -1323,7 +1334,7 @@ private struct SettingsView: View {
 
     private func refreshSystemState() {
         launchAtLogin = SMAppService.mainApp.status == .enabled
-        hasFullDiskAccess = Self.probeFullDiskAccess()
+        store.refreshSetupStatus()
     }
 
     private static let githubURL = URL(string: "https://github.com/FMDigitech/Spruce/issues")!

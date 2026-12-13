@@ -92,6 +92,7 @@ final class AppStore {
     @ObservationIgnored @AppStorage("hasSeenFullDiskAccessExplanation") private var hasSeenFullDiskAccessExplanation = false
     var showsFullDiskAccessExplanation = false
     var isSetupBannerDismissed = false
+    var hasFullDiskAccess = AppStore.probeFullDiskAccess()
     // `deinit` is nonisolated, so the lifecycle-owned notification token must be
     // accessible there. It is written only during initialization and read only
     // while the store is being destroyed.
@@ -120,6 +121,16 @@ final class AppStore {
     /// back to the app.
     func refreshSetupStatus() {
         privilegedHelper.refreshStatus()
+        hasFullDiskAccess = Self.probeFullDiskAccess()
+    }
+
+    /// macOS refuses to open the TCC databases without Full Disk Access and, unlike touching another
+    /// app's container, never raises a prompt. Either database being readable means the grant is active.
+    nonisolated static func probeFullDiskAccess() -> Bool {
+        [
+            URL(filePath: NSHomeDirectory()).appending(path: "Library/Application Support/com.apple.TCC/TCC.db"),
+            URL(filePath: "/Library/Application Support/com.apple.TCC/TCC.db")
+        ].contains { (try? FileHandle(forReadingFrom: $0)) != nil }
     }
 
     var visibleApplications: [ApplicationItem] {

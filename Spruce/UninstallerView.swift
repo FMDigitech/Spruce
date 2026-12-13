@@ -27,7 +27,6 @@ struct UninstallerView: View {
 
                 ScrollView {
                     VStack(spacing: 0) {
-                        StartupSetupBanner()
                         Group {
                             if isCompact {
                                 VStack(alignment: .leading, spacing: 16) {
