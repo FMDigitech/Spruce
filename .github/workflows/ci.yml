@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["appcast.xml", "**.md", "docs/**", "QA/**"]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  rust-engine:
+    name: Rust engine
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clippy (warnings are errors)
+        working-directory: SpruceCore
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Tests
+        working-directory: SpruceCore
+        run: cargo test
+
+  app:
+    name: Build and test the app
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust targets for the universal engine
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Build and test (unsigned)
+        run: |
+          xcodebuild test \
+            -project Spruce.xcodeproj \
+            -scheme Spruce \
+            -destination "platform=macOS" \
+            CODE_SIGNING_ALLOWED=NO

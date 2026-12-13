@@ -60,3 +60,32 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# ---- Spruce ----
+
+# macOS
+.DS_Store
+
+# Rust engine build output (rebuilt by the Xcode "Build Rust engine" phase)
+SpruceCore/target/
+
+# Xcode exports, archives and local build products
+Spruce 20*/
+*.xcarchive
+build/
+DerivedData/
+
+# Secrets: never commit signing material or update keys
+*.p12
+*.cer
+*.pem
+*.key
+*.mobileprovision
+Spruce-Sparkle-PRIVATE-KEY*
+
+# Agent, memory and local tooling files stay out of the repo
+AGENTS.md
+CLAUDE.md
+.claude/
+graphify-out/
+*.mvp

@@ -1,0 +1,915 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		20CD6320E36D19D71E96654C /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 6D9B003183B8566299D12FD1 /* Sparkle */; };
+		A5F0ACE250F0EBCD23055F5F /* SpruceFinderExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F3A3C8048E4402C057552A96 /* SpruceFinderExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B0DFFC8D691354F9072B0F7F /* SpruceHelper in Resources */ = {isa = PBXBuildFile; fileRef = 1D03F2AAF9FF9CDCEA6477EF /* SpruceHelper */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B0E78F2420704852FDB64213 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DC3023E7300D76A30022CABF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8221AB677A9F573DF1FE16D9;
+			remoteInfo = SpruceFinderExtension;
+		};
+		D1669481D31832C620F1AF1B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DC3023E7300D76A30022CABF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CFDD235FFCBB86FB66B3173A;
+			remoteInfo = UninstallKitHelper;
+		};
+		E211E48BAEDF976749952170 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DC3023E7300D76A30022CABF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DC3023EE300D76A30022CABF;
+			remoteInfo = UninstallKit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		46DE8700EE9F7735D89C6F81 /* Embed LaunchDaemons */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchDaemons;
+			dstSubfolderSpec = 1;
+			files = (
+			);
+			name = "Embed LaunchDaemons";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE82D1C7900D6C3301AA6863 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/PlugIns;
+			dstSubfolderSpec = 1;
+			files = (
+				A5F0ACE250F0EBCD23055F5F /* SpruceFinderExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1D03F2AAF9FF9CDCEA6477EF /* SpruceHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = SpruceHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		51D358329CF36EEC653D70D0 /* SpruceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpruceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DC3023EF300D76A30022CABF /* Spruce.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Spruce.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3A3C8048E4402C057552A96 /* SpruceFinderExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpruceFinderExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		40B79CB7724046E284258C97 /* Exceptions for "Spruce" folder in "Spruce" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DC3023EE300D76A30022CABF /* Spruce */;
+		};
+		C169FB7555200F0F482CD93C /* Exceptions for "SpruceFinderExtension" folder in "SpruceFinderExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8221AB677A9F573DF1FE16D9 /* SpruceFinderExtension */;
+		};
+		DCD82698300F87300088EEBB /* Exceptions for "LaunchDaemon" folder in "Spruce" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				fmdigitech.Spruce.Helper.plist,
+			);
+			target = DC3023EE300D76A30022CABF /* Spruce */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		DCD82699300F87300088EEBB /* Exceptions for "LaunchDaemon" folder in "Embed LaunchDaemons" phase from "Spruce" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 46DE8700EE9F7735D89C6F81 /* Embed LaunchDaemons */;
+			membershipExceptions = (
+				fmdigitech.Spruce.Helper.plist,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4940BE15EFD79456A8EFDDAF /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DCD825DB300F86F50088EEBB /* Spruce */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				40B79CB7724046E284258C97 /* Exceptions for "Spruce" folder in "Spruce" target */,
+			);
+			path = Spruce;
+			sourceTree = "<group>";
+		};
+		DCD8266B300F87180088EEBB /* SpruceFinderExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C169FB7555200F0F482CD93C /* Exceptions for "SpruceFinderExtension" folder in "SpruceFinderExtension" target */,
+			);
+			path = SpruceFinderExtension;
+			sourceTree = "<group>";
+		};
+		DCD82678300F87180088EEBB /* SpruceTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SpruceTests;
+			sourceTree = "<group>";
+		};
+		DCD8268D300F87180088EEBB /* SpruceHelper */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SpruceHelper;
+			sourceTree = "<group>";
+		};
+		DCD82695300F872F0088EEBB /* LaunchDaemon */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DCD82698300F87300088EEBB /* Exceptions for "LaunchDaemon" folder in "Spruce" target */,
+				DCD82699300F87300088EEBB /* Exceptions for "LaunchDaemon" folder in "Embed LaunchDaemons" phase from "Spruce" target */,
+			);
+			path = LaunchDaemon;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		78975BEFDB0CF6D73337FAA0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD11FA868CA9BEE037CDFB0C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC3023EC300D76A30022CABF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20CD6320E36D19D71E96654C /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F8565D5615C0F52F186762B5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DC3023E6300D76A30022CABF = {
+			isa = PBXGroup;
+			children = (
+				DCD8266B300F87180088EEBB /* SpruceFinderExtension */,
+				DCD8268D300F87180088EEBB /* SpruceHelper */,
+				DCD82678300F87180088EEBB /* SpruceTests */,
+				DCD825DB300F86F50088EEBB /* Spruce */,
+				4940BE15EFD79456A8EFDDAF /* Shared */,
+				DCD82695300F872F0088EEBB /* LaunchDaemon */,
+				DC3023F0300D76A30022CABF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DC3023F0300D76A30022CABF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DC3023EF300D76A30022CABF /* Spruce.app */,
+				51D358329CF36EEC653D70D0 /* SpruceTests.xctest */,
+				1D03F2AAF9FF9CDCEA6477EF /* SpruceHelper */,
+				F3A3C8048E4402C057552A96 /* SpruceFinderExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		76DB3B916128BB61806D3934 /* SpruceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75B8795A3AA1BE92D57A8AC7 /* Build configuration list for PBXNativeTarget "SpruceTests" */;
+			buildPhases = (
+				C22EAA60576950640833F422 /* Sources */,
+				F8565D5615C0F52F186762B5 /* Frameworks */,
+				2D7678F6F41B443DFE34CB43 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				407AAF7D10F78FFAC2B6ACD4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DCD82678300F87180088EEBB /* SpruceTests */,
+			);
+			name = SpruceTests;
+			productName = UninstallKitTests;
+			productReference = 51D358329CF36EEC653D70D0 /* SpruceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8221AB677A9F573DF1FE16D9 /* SpruceFinderExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2A8B2428D7147C847F92CABA /* Build configuration list for PBXNativeTarget "SpruceFinderExtension" */;
+			buildPhases = (
+				359113A9F1A7B286AF2093E8 /* Sources */,
+				78975BEFDB0CF6D73337FAA0 /* Frameworks */,
+				5D457B74097B18360EB5DBFA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DCD8266B300F87180088EEBB /* SpruceFinderExtension */,
+			);
+			name = SpruceFinderExtension;
+			productName = SpruceFinderExtension;
+			productReference = F3A3C8048E4402C057552A96 /* SpruceFinderExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CFDD235FFCBB86FB66B3173A /* SpruceHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FB81116C2E776ED561FE706B /* Build configuration list for PBXNativeTarget "SpruceHelper" */;
+			buildPhases = (
+				7A1C0DE5A11F4E2B9C3D4002 /* Build Rust engine */,
+				2C200F3612D73D34E305DF55 /* Sources */,
+				BD11FA868CA9BEE037CDFB0C /* Frameworks */,
+				9234FD79C27BC1CC39CABD94 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4940BE15EFD79456A8EFDDAF /* Shared */,
+				DCD8268D300F87180088EEBB /* SpruceHelper */,
+			);
+			name = SpruceHelper;
+			productName = UninstallKitHelper;
+			productReference = 1D03F2AAF9FF9CDCEA6477EF /* SpruceHelper */;
+			productType = "com.apple.product-type.tool";
+		};
+		DC3023EE300D76A30022CABF /* Spruce */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DC3023FA300D76A40022CABF /* Build configuration list for PBXNativeTarget "Spruce" */;
+			buildPhases = (
+				7A1C0DE5A11F4E2B9C3D4001 /* Build Rust engine */,
+				DC3023EB300D76A30022CABF /* Sources */,
+				DC3023EC300D76A30022CABF /* Frameworks */,
+				DC3023ED300D76A30022CABF /* Resources */,
+				46DE8700EE9F7735D89C6F81 /* Embed LaunchDaemons */,
+				DE82D1C7900D6C3301AA6863 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A48E084FAF438A74FE4EF342 /* PBXTargetDependency */,
+				761FA0CECDEEDB7F0378D42F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4940BE15EFD79456A8EFDDAF /* Shared */,
+				DCD825DB300F86F50088EEBB /* Spruce */,
+				DCD82695300F872F0088EEBB /* LaunchDaemon */,
+			);
+			name = Spruce;
+			packageProductDependencies = (
+				6D9B003183B8566299D12FD1 /* Sparkle */,
+			);
+			productName = UninstallKit;
+			productReference = DC3023EF300D76A30022CABF /* Spruce.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DC3023E7300D76A30022CABF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					76DB3B916128BB61806D3934 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = DC3023EE300D76A30022CABF;
+					};
+					8221AB677A9F573DF1FE16D9 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					CFDD235FFCBB86FB66B3173A = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					DC3023EE300D76A30022CABF = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = DC3023EA300D76A30022CABF /* Build configuration list for PBXProject "Spruce" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DC3023E6300D76A30022CABF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A20F0E6E5145605DE5DF7EC5 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DC3023F0300D76A30022CABF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DC3023EE300D76A30022CABF /* Spruce */,
+				76DB3B916128BB61806D3934 /* SpruceTests */,
+				CFDD235FFCBB86FB66B3173A /* SpruceHelper */,
+				8221AB677A9F573DF1FE16D9 /* SpruceFinderExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2D7678F6F41B443DFE34CB43 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5D457B74097B18360EB5DBFA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9234FD79C27BC1CC39CABD94 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC3023ED300D76A30022CABF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0DFFC8D691354F9072B0F7F /* SpruceHelper in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		7A1C0DE5A11F4E2B9C3D4001 /* Build Rust engine */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Rust engine";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"$SRCROOT/SpruceCore/build-xcode.sh\"\n";
+		};
+		7A1C0DE5A11F4E2B9C3D4002 /* Build Rust engine */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Rust engine";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"$SRCROOT/SpruceCore/build-xcode.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2C200F3612D73D34E305DF55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		359113A9F1A7B286AF2093E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C22EAA60576950640833F422 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC3023EB300D76A30022CABF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		407AAF7D10F78FFAC2B6ACD4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DC3023EE300D76A30022CABF /* Spruce */;
+			targetProxy = E211E48BAEDF976749952170 /* PBXContainerItemProxy */;
+		};
+		761FA0CECDEEDB7F0378D42F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8221AB677A9F573DF1FE16D9 /* SpruceFinderExtension */;
+			targetProxy = B0E78F2420704852FDB64213 /* PBXContainerItemProxy */;
+		};
+		A48E084FAF438A74FE4EF342 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CFDD235FFCBB86FB66B3173A /* SpruceHelper */;
+			targetProxy = D1669481D31832C620F1AF1B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0429924BB8057F6E287120DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = fmdigitech.SpruceTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Spruce.app/Contents/MacOS/Spruce";
+			};
+			name = Release;
+		};
+		32AA5794E6D02F31A64AAF9E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/SpruceCore/include";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/SpruceCore/target/universal";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_LDFLAGS = "-lspruce_core";
+				PRODUCT_BUNDLE_IDENTIFIER = fmdigitech.Spruce.Helper;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "SpruceCore/include/SpruceCore-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3C24D3039100F8875329C6DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/SpruceCore/include";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/SpruceCore/target/universal";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_LDFLAGS = "-lspruce_core";
+				PRODUCT_BUNDLE_IDENTIFIER = fmdigitech.Spruce.Helper;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "SpruceCore/include/SpruceCore-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4DCD91547AEF9D931CEA371F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SpruceFinderExtension/SpruceFinderExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpruceFinderExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = fmdigitech.Spruce.FinderExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B8992BD0B9C779B5EC86DD8A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = fmdigitech.SpruceTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Spruce.app/Contents/MacOS/Spruce";
+			};
+			name = Debug;
+		};
+		DC3023F8300D76A40022CABF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		DC3023F9300D76A40022CABF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		DC3023FB300D76A40022CABF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/SpruceCore/include";
+				INFOPLIST_FILE = Spruce/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Spruce;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSSystemAdministrationUsageDescription = "Spruce only requests access when moving protected application files to Trash.";
+				INFOPLIST_KEY_SUEnableAutomaticChecks = YES;
+				INFOPLIST_KEY_SUFeedURL = "https://raw.githubusercontent.com/fmdigitech/Spruce/main/appcast.xml";
+				INFOPLIST_KEY_SUPublicEDKey = "+COybSmJQ5ZyJm+78VWsG6jF50lBhrOMGAFttSyI/IU=";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/SpruceCore/target/universal";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1;
+				OTHER_LDFLAGS = "-lspruce_core";
+				PRODUCT_BUNDLE_IDENTIFIER = fmdigitech.Spruce;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "SpruceCore/include/SpruceCore-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 6;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		DC3023FC300D76A40022CABF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/SpruceCore/include";
+				INFOPLIST_FILE = Spruce/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Spruce;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSSystemAdministrationUsageDescription = "Spruce only requests access when moving protected application files to Trash.";
+				INFOPLIST_KEY_SUEnableAutomaticChecks = YES;
+				INFOPLIST_KEY_SUFeedURL = "https://raw.githubusercontent.com/fmdigitech/Spruce/main/appcast.xml";
+				INFOPLIST_KEY_SUPublicEDKey = "+COybSmJQ5ZyJm+78VWsG6jF50lBhrOMGAFttSyI/IU=";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/SpruceCore/target/universal";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1;
+				OTHER_LDFLAGS = "-lspruce_core";
+				PRODUCT_BUNDLE_IDENTIFIER = fmdigitech.Spruce;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "SpruceCore/include/SpruceCore-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 6;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		F584603E33BDEF546936450A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SpruceFinderExtension/SpruceFinderExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 48W4Z4X56T;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SpruceFinderExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = fmdigitech.Spruce.FinderExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2A8B2428D7147C847F92CABA /* Build configuration list for PBXNativeTarget "SpruceFinderExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F584603E33BDEF546936450A /* Debug */,
+				4DCD91547AEF9D931CEA371F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		75B8795A3AA1BE92D57A8AC7 /* Build configuration list for PBXNativeTarget "SpruceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B8992BD0B9C779B5EC86DD8A /* Debug */,
+				0429924BB8057F6E287120DC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DC3023EA300D76A30022CABF /* Build configuration list for PBXProject "Spruce" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC3023F8300D76A40022CABF /* Debug */,
+				DC3023F9300D76A40022CABF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DC3023FA300D76A40022CABF /* Build configuration list for PBXNativeTarget "Spruce" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC3023FB300D76A40022CABF /* Debug */,
+				DC3023FC300D76A40022CABF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FB81116C2E776ED561FE706B /* Build configuration list for PBXNativeTarget "SpruceHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32AA5794E6D02F31A64AAF9E /* Debug */,
+				3C24D3039100F8875329C6DC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A20F0E6E5145605DE5DF7EC5 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6D9B003183B8566299D12FD1 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A20F0E6E5145605DE5DF7EC5 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DC3023E7300D76A30022CABF /* Project object */;
+}

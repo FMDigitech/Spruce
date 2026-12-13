@@ -1,0 +1,212 @@
+name: Release
+
+# Push to main. If MARKETING_VERSION has no tag yet, build, notarize and publish it.
+# Same version as an existing tag: this workflow does nothing, CI still runs.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["appcast.xml"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build, sign and notarize, but publish nothing (the ZIP is attached to the run)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: Is this version new?
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.v.outputs.release }}
+      version: ${{ steps.v.outputs.version }}
+      build: ${{ steps.v.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: v
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          pbx=Spruce.xcodeproj/project.pbxproj
+          version=$(sed -n 's/.*MARKETING_VERSION = \(.*\);/\1/p' "$pbx" | sort -u)
+          build=$(sed -n 's/.*CURRENT_PROJECT_VERSION = \(.*\);/\1/p' "$pbx" | sort -u)
+          if [ "$(echo "$version" | wc -l)" != 1 ] || [ "$(echo "$build" | wc -l)" != 1 ]; then
+            echo "::error::MARKETING_VERSION / CURRENT_PROJECT_VERSION differ between targets. Align them in Xcode."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "Dry run of v$version (build $build): nothing will be published."
+          elif git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "v$version already exists: nothing to release."
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            echo "Releasing v$version (build $build)."
+          fi
+
+  release:
+    name: Build, notarize, publish
+    needs: check
+    if: needs.check.outputs.release == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      BUILD: ${{ needs.check.outputs.build }}
+      TEAM: ${{ secrets.DEVELOPMENT_TEAM }}
+      KEYCHAIN: ${{ runner.temp }}/release.keychain-db
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Rust targets for the universal engine
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Import the Developer ID certificate
+        env:
+          CERT_P12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
+          CERT_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          echo "$CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" login.keychain-db
+          rm -f "$RUNNER_TEMP/cert.p12"
+
+      - name: Archive
+        run: |
+          xcodebuild archive \
+            -project Spruce.xcodeproj \
+            -scheme Spruce \
+            -configuration Release \
+            -destination "generic/platform=macOS" \
+            -archivePath build/Spruce.xcarchive \
+            -derivedDataPath build/dd \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Developer ID Application" \
+            DEVELOPMENT_TEAM="$TEAM" \
+            OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN" \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO
+
+      - name: Export with Developer ID
+        run: |
+          cat > build/ExportOptions.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>developer-id</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Developer ID Application</string>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath build/Spruce.xcarchive \
+            -exportPath build/export \
+            -exportOptionsPlist build/ExportOptions.plist
+          codesign --verify --deep --strict --verbose=2 build/export/Spruce.app
+
+      - name: Notarize and staple
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_ID_PASSWORD: ${{ secrets.APPLE_ID_PASSWORD }}
+        run: |
+          ditto -c -k --keepParent build/export/Spruce.app build/notarize.zip
+          xcrun notarytool submit build/notarize.zip \
+            --apple-id "$APPLE_ID" --password "$APPLE_ID_PASSWORD" --team-id "$TEAM" --wait
+          xcrun stapler staple build/export/Spruce.app
+          xcrun stapler validate build/export/Spruce.app
+          spctl --assess --type execute --verbose=2 build/export/Spruce.app
+
+      - name: Package
+        run: ditto -c -k --keepParent build/export/Spruce.app "Spruce-$VERSION.zip"
+
+      - name: Sign the update with Sparkle
+        id: sparkle
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          sign=$(find build/dd/SourcePackages/artifacts -path '*sparkle/Sparkle/bin/sign_update' | head -1)
+          [ -x "$sign" ] || { echo "::error::Sparkle sign_update not found"; exit 1; }
+          umask 077
+          printf '%s' "$SPARKLE_PRIVATE_KEY" > "$RUNNER_TEMP/sparkle.key"
+          out=$("$sign" --ed-key-file "$RUNNER_TEMP/sparkle.key" "Spruce-$VERSION.zip")
+          rm -f "$RUNNER_TEMP/sparkle.key"
+          sig=$(echo "$out" | sed -n 's/.*sparkle:edSignature="\([^"]*\)".*/\1/p')
+          len=$(echo "$out" | sed -n 's/.*length="\([^"]*\)".*/\1/p')
+          [ -n "$sig" ] && [ -n "$len" ] || { echo "::error::Sparkle returned no signature"; exit 1; }
+          echo "signature=$sig" >> "$GITHUB_OUTPUT"
+          echo "length=$len" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the ZIP (dry run only)
+        if: ${{ inputs.dry_run == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Spruce-${{ needs.check.outputs.version }}-dry-run
+          path: Spruce-*.zip
+          retention-days: 3
+
+      - name: Publish the GitHub Release
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" "Spruce-$VERSION.zip" \
+            --target "$GITHUB_SHA" --title "Spruce $VERSION" --generate-notes
+
+      - name: Announce it in appcast.xml
+        if: ${{ inputs.dry_run != true }}
+        env:
+          SIGNATURE: ${{ steps.sparkle.outputs.signature }}
+          LENGTH: ${{ steps.sparkle.outputs.length }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import email.utils, os
+          v, b, repo = os.environ["VERSION"], os.environ["BUILD"], os.environ["REPO"]
+          sig, length = os.environ["SIGNATURE"], os.environ["LENGTH"]
+          base = f"https://github.com/{repo}/releases"
+          item = "\n".join([
+              "\t\t<item>",
+              f"\t\t\t<title>Spruce {v}</title>",
+              f"\t\t\t<pubDate>{email.utils.formatdate(usegmt=True)}</pubDate>",
+              f"\t\t\t<sparkle:version>{b}</sparkle:version>",
+              f"\t\t\t<sparkle:shortVersionString>{v}</sparkle:shortVersionString>",
+              "\t\t\t<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>",
+              f"\t\t\t<sparkle:releaseNotesLink>{base}/tag/v{v}</sparkle:releaseNotesLink>",
+              f'\t\t\t<enclosure url="{base}/download/v{v}/Spruce-{v}.zip" sparkle:edSignature="{sig}" length="{length}" type="application/octet-stream"/>',
+              "\t\t</item>",
+          ])
+          text = open("appcast.xml").read()
+          marker = "<language>en</language>"
+          assert marker in text, "appcast.xml has no <language> marker"
+          open("appcast.xml", "w").write(text.replace(marker, marker + "\n" + item, 1))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add appcast.xml
+          git commit -m "Add Spruce $VERSION to appcast [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Remove the signing keychain
+        if: always()
+        run: security delete-keychain "$KEYCHAIN" || true

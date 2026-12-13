@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sparkle appcast feed for Spruce.
+
+  The Release workflow adds one <item> per release at the top of this channel. Until the first
+  release it has none, and the app simply finds no updates, which is safe.
+
+  This file must live at exactly this URL for the app's embedded SUFeedURL to find it:
+    https://raw.githubusercontent.com/fmdigitech/Spruce/main/appcast.xml
+
+  See docs/releasing.md for the release process.
+-->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+	<channel>
+		<title>Spruce</title>
+		<link>https://raw.githubusercontent.com/fmdigitech/Spruce/main/appcast.xml</link>
+		<description>Update feed for Spruce.</description>
+		<language>en</language>
+	</channel>
+</rss>
