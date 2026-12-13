@@ -35,8 +35,9 @@ jobs:
       - name: Rust targets for the universal engine
         run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - name: Build and test (unsigned)
-        # The engine tests run the real `brew`; on a runner its auto-update takes about a minute
-        # and stalls the whole suite. Tests must not depend on Homebrew's network.
+        # Serial on purpose: some tests scan the runner's real disk for a minute, and the timing
+        # tests (process sampling) fail when the CPU is saturated by those scans.
+        # Homebrew must not auto-update during the tests that run the real `brew`.
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_ANALYTICS: "1"
@@ -45,4 +46,5 @@ jobs:
             -project Spruce.xcodeproj \
             -scheme Spruce \
             -destination "platform=macOS" \
+            -parallel-testing-enabled NO \
             CODE_SIGNING_ALLOWED=NO
