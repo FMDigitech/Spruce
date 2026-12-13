@@ -2,14 +2,11 @@ name: Release
 
 # Push to main. If MARKETING_VERSION has no tag yet, build, notarize and publish it.
 # Same version as an existing tag: this workflow does nothing, CI still runs.
-#
-# TEMPORARY: the push trigger below is switched off until the first dry run has passed, so that
-# putting this file on main cannot publish anything. Uncomment it to enable automatic releases.
 
 on:
-  # push:
-  #   branches: [main]
-  #   paths-ignore: ["appcast.xml"]
+  push:
+    branches: [main]
+    paths-ignore: ["appcast.xml"]
   workflow_dispatch:
     inputs:
       dry_run:
