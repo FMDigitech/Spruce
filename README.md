@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white" alt="Swift 5">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0A84FF" alt="SwiftUI">
   <a href="https://github.com/FMDigitech/Spruce/releases/latest"><img src="https://img.shields.io/github/v/release/FMDigitech/Spruce?display_name=tag&sort=semver" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-7C3AED" alt="AGPL-3.0 license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-7C3AED" alt="GPL-3.0 license"></a>
 </p>
 
 <p align="center">
@@ -291,7 +291,7 @@ The installed app shows its version and both links under **Settings → About & 
 Copyright © 2026 Francesco Tontaro.
 
 Spruce is free software licensed under the
-[GNU Affero General Public License v3.0](LICENSE).
+[GNU General Public License v3.0](LICENSE).
 
 ---
 
